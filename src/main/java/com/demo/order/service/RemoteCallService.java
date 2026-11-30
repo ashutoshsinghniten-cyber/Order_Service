@@ -1,5 +1,6 @@
 package com.demo.order.service;
 
+import com.demo.order.model.ApiResponse;
 import com.demo.order.model.UserDto;
 import com.demo.order.model.ProductDto;
 import org.springframework.beans.factory.annotation.Value;
@@ -32,12 +33,13 @@ public class RemoteCallService {
 
     // ---- calls user-service (port 8080) ----
     public List<UserDto> getAllUsers() {
-        return requireBody(rest.exchange(userUrl + "/api/users", HttpMethod.GET, null,
-                new ParameterizedTypeReference<List<UserDto>>() {}).getBody(), "/api/users");
+        return requireBody(requireBody(rest.exchange(userUrl + "/api/users", HttpMethod.GET, null,
+                new ParameterizedTypeReference<ApiResponse<List<UserDto>>>() {}).getBody(), "/api/users").data(), "/api/users");
     }
 
     public UserDto getUserById(Long id) {
-        return requireBody(rest.getForObject(userUrl + "/api/users/" + id, UserDto.class), "/api/users/" + id);
+        return requireBody(requireBody(rest.exchange(userUrl + "/api/users/" + id, HttpMethod.GET, null,
+                new ParameterizedTypeReference<ApiResponse<UserDto>>() {}).getBody(), "/api/users/" + id).data(), "/api/users/" + id);
     }
 
     // ---- calls product-service (port 8082) ----
