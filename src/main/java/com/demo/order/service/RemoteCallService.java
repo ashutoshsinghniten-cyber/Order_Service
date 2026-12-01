@@ -33,12 +33,12 @@ public class RemoteCallService {
 
     // ---- calls user-service (port 8080) ----
     public List<UserDto> getAllUsers() {
-        return requireBody(requireBody(rest.exchange(userUrl + "/api/v2/users", HttpMethod.GET, null,
+        return requireBody(requireBody(rest.exchange(userUrl + "/api/v3/users", HttpMethod.GET, null,
                 new ParameterizedTypeReference<ApiResponse<List<UserDto>>>() {}).getBody(), "/api/users").data(), "/api/users");
     }
 
     public UserDto getUserById(Long id) {
-        return requireBody(requireBody(rest.exchange(userUrl + "/api/v2/users/" + id, HttpMethod.GET, null,
+        return requireBody(requireBody(rest.exchange(userUrl + "/api/v3/users/" + id, HttpMethod.GET, null,
                 new ParameterizedTypeReference<ApiResponse<UserDto>>() {}).getBody(), "/api/users/" + id).data(), "/api/users/" + id);
     }
 
